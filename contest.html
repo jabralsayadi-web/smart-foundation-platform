@@ -1,0 +1,1238 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مسابقة منصة التأسيس الذكي التعليمية | تاسع وثالث ثانوي</title>
+  <meta name="description" content="شارك الآن في المسابقة الرسمية لمنصة التأسيس الذكي التعليمية للصف التاسع الأساسي والصف الثالث الثانوي (كيمياء، أحياء، فيزياء، لغة إنجليزية)." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://smart-foundation-platform.vercel.app/contest.html" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png" />
+  <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=optional" onload="this.onload=null;this.rel='stylesheet'" />
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=optional" /></noscript>
+  <style>
+    :root {
+      --navy: #0B132B;
+      --navy-light: #152246;
+      --gold: #F59E0B;
+      --gold-dark: #B45309;
+      --gold-soft: #FEF3C7;
+      --bg: #F8FAFC;
+      --card: #FFFFFF;
+      --text: #0F172A;
+      --muted: #475569;
+      --border: #E2E8F0;
+      --emerald: #047857;
+      --emerald-soft: #ECFDF5;
+      --danger: #B91C1C;
+      --danger-soft: #FEF2F2;
+    }
+    [data-theme="dark"] {
+      --bg: #070C1B;
+      --card: #111936;
+      --text: #F8FAFC;
+      --muted: #CBD5E1;
+      --border: #243054;
+      --gold-soft: rgba(245, 158, 11, 0.16);
+      --emerald-soft: rgba(16, 185, 129, 0.14);
+      --danger-soft: rgba(239, 68, 68, 0.15);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { min-height: 100%; }
+    body {
+      font-family: 'Cairo', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      -webkit-tap-highlight-color: transparent;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+    .container {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+    /* Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: linear-gradient(135deg, #0B132B 0%, #152246 100%);
+      border-bottom: 2px solid rgba(245, 158, 11, 0.55);
+      color: #fff;
+      box-shadow: 0 6px 20px rgba(11, 19, 43, 0.2);
+    }
+    .topbar-inner {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: #fff;
+      min-width: 0;
+    }
+    .brand img {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: #fff;
+      object-fit: contain;
+      flex-shrink: 0;
+    }
+    .brand-title {
+      font-size: 14px;
+      font-weight: 800;
+      line-height: 1.25;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .brand-sub {
+      font-size: 11px;
+      color: #FCD34D;
+      font-weight: 700;
+    }
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .timer-pill {
+      display: none;
+      align-items: center;
+      gap: 6px;
+      background: rgba(245, 158, 11, 0.16);
+      border: 1.5px solid #F59E0B;
+      color: #FCD34D;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+      direction: ltr;
+    }
+    .timer-pill.show { display: inline-flex; }
+    .timer-pill.urgent {
+      background: rgba(239, 68, 68, 0.25);
+      border-color: #EF4444;
+      color: #FCA5A5;
+      animation: pulse 1s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.04); }
+    }
+    .icon-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      border: 1px solid rgba(255,255,255,0.2);
+      background: rgba(255,255,255,0.08);
+      color: #fff;
+      font-size: 16px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    /* Quiz progress bar inside topbar */
+    .progress-wrap {
+      display: none;
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 0 16px 10px;
+    }
+    .progress-wrap.show { display: block; }
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: #E2E8F0;
+      margin-bottom: 5px;
+      font-weight: 700;
+    }
+    .progress-track {
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.16);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #F59E0B, #FCD34D);
+      transition: width 0.3s ease;
+    }
+    /* Cards */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: 0 8px 28px rgba(15, 23, 42, 0.06);
+      margin-bottom: 16px;
+    }
+    .hero-card {
+      background: linear-gradient(145deg, #0B132B 0%, #152246 70%, #1E2F5E 100%);
+      color: #fff;
+      border: 1px solid rgba(245, 158, 11, 0.4);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(245, 158, 11, 0.18);
+      border: 1px solid rgba(245, 158, 11, 0.6);
+      color: #FCD34D;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .hero-card h1 {
+      font-size: 22px;
+      font-weight: 900;
+      line-height: 1.4;
+      margin-bottom: 8px;
+    }
+    .hero-card p {
+      font-size: 13.5px;
+      color: #E2E8F0;
+      line-height: 1.7;
+    }
+    .status-banner {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 700;
+      margin-top: 14px;
+    }
+    .status-open {
+      background: rgba(16, 185, 129, 0.18);
+      border: 1px solid rgba(52, 211, 153, 0.5);
+      color: #A7F3D0;
+    }
+    .status-closed {
+      background: rgba(239, 68, 68, 0.2);
+      border: 1px solid rgba(248, 113, 113, 0.55);
+      color: #FECACA;
+    }
+    .status-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: currentColor;
+      flex-shrink: 0;
+    }
+    /* Forms */
+    .section-title {
+      font-size: 15px;
+      font-weight: 800;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .field { margin-bottom: 14px; }
+    .field label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: var(--text);
+    }
+    .input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 600;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .input:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.2);
+    }
+    .hint {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+    /* Track & Subject selectors */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    @media (max-width: 480px) {
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+    .choice-card {
+      border: 2px solid var(--border);
+      background: var(--bg);
+      border-radius: 16px;
+      padding: 14px;
+      cursor: pointer;
+      text-align: right;
+      font-family: inherit;
+      color: var(--text);
+      transition: all 0.18s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .choice-card:hover {
+      border-color: rgba(245, 158, 11, 0.7);
+    }
+    .choice-card.selected {
+      border-color: var(--gold);
+      background: var(--gold-soft);
+      box-shadow: 0 4px 14px rgba(245, 158, 11, 0.22);
+    }
+    .choice-card.done {
+      border-color: #10B981;
+      background: var(--emerald-soft);
+      opacity: 0.92;
+    }
+    .choice-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      width: 100%;
+    }
+    .choice-icon { font-size: 22px; }
+    .choice-title { font-size: 15px; font-weight: 800; }
+    .choice-meta { font-size: 12px; color: var(--muted); font-weight: 600; }
+    .badge-done {
+      font-size: 11px;
+      font-weight: 800;
+      color: #fff;
+      background: var(--emerald);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .badge-time {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--gold-dark);
+      background: rgba(245, 158, 11, 0.2);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    [data-theme="dark"] .badge-time { color: #FCD34D; }
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 20px;
+      border-radius: 14px;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      border: none;
+      text-decoration: none;
+      transition: transform 0.12s ease, opacity 0.2s ease, background 0.2s ease;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-primary {
+      width: 100%;
+      background: linear-gradient(135deg, #0B132B, #1E2F5E);
+      color: #FCD34D;
+      border: 1.5px solid #F59E0B;
+      box-shadow: 0 8px 20px rgba(11, 19, 43, 0.22);
+    }
+    .btn-gold {
+      background: linear-gradient(135deg, #F59E0B, #D97706);
+      color: #0B132B;
+      width: 100%;
+    }
+    .btn-outline {
+      background: var(--card);
+      color: var(--text);
+      border: 1.5px solid var(--border);
+    }
+    /* Alert box */
+    .alert {
+      display: none;
+      padding: 11px 14px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 12px;
+      background: var(--danger-soft);
+      color: var(--danger);
+      border: 1px solid rgba(185, 28, 28, 0.35);
+    }
+    .alert.show { display: block; }
+    /* Quiz Card */
+    .q-card {
+      border: 1.5px solid rgba(245, 158, 11, 0.45);
+      background: linear-gradient(180deg, var(--gold-soft) 0%, var(--card) 55%);
+      border-radius: 20px;
+      padding: 20px 18px;
+      margin-bottom: 14px;
+    }
+    [data-theme="dark"] .q-card {
+      background: var(--card);
+    }
+    .q-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--gold-dark);
+      background: rgba(245, 158, 11, 0.2);
+      padding: 3px 11px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+    [data-theme="dark"] .q-badge { color: #FCD34D; }
+    .q-text {
+      font-size: 17px;
+      font-weight: 800;
+      line-height: 1.65;
+      color: var(--text);
+    }
+    .ltr { direction: ltr; text-align: left; font-family: system-ui, -apple-system, 'Cairo', sans-serif; }
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .opt-btn {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+      padding: 13px 14px;
+      border-radius: 15px;
+      border: 2px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 700;
+      text-align: right;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .opt-btn.ltr { text-align: left; }
+    .opt-btn:hover { border-color: rgba(245, 158, 11, 0.65); }
+    .opt-btn.active {
+      border-color: var(--gold);
+      background: var(--gold-soft);
+      box-shadow: 0 4px 12px rgba(245, 158, 11, 0.2);
+    }
+    .opt-key {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 1.5px solid var(--border);
+      background: var(--bg);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+    .opt-btn.active .opt-key {
+      background: var(--gold);
+      color: #0B132B;
+      border-color: var(--gold);
+    }
+    .opt-label { flex: 1; line-height: 1.5; }
+    .nav-row {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+    .nav-row .btn { flex: 1; }
+    .dots-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      justify-content: center;
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border);
+    }
+    .q-dot {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      border: 1.5px solid var(--border);
+      background: var(--card);
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .q-dot.answered {
+      background: var(--emerald-soft);
+      border-color: #10B981;
+      color: var(--emerald);
+    }
+    .q-dot.current {
+      background: var(--navy);
+      border-color: var(--gold);
+      color: #FCD34D;
+    }
+    /* Success screen */
+    .success-icon {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      background: var(--emerald-soft);
+      border: 2px solid #10B981;
+      color: var(--emerald);
+      font-size: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 14px;
+    }
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 9px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 13.5px;
+      gap: 10px;
+    }
+    .summary-row:last-child { border-bottom: none; }
+    .summary-label { color: var(--muted); font-weight: 700; }
+    .summary-val { font-weight: 800; text-align: left; }
+    .links-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    @media (max-width: 440px) {
+      .links-grid { grid-template-columns: 1fr; }
+    }
+    .rules-list {
+      padding-right: 18px;
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.9;
+    }
+    /* Modal */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(7, 12, 27, 0.72);
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.show { display: flex; }
+    .modal-box {
+      width: 100%;
+      max-width: 400px;
+      background: var(--card);
+      border: 1.5px solid var(--gold);
+      border-radius: 20px;
+      padding: 22px;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.4);
+    }
+    .hidden { display: none !important; }
+    .footer-note {
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+      padding: 12px 0 24px;
+    }
+    .footer-note a {
+      color: var(--gold-dark);
+      font-weight: 800;
+      text-decoration: none;
+    }
+    [data-theme="dark"] .footer-note a { color: #FCD34D; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="/" class="brand" aria-label="العودة إلى الصفحة الرئيسية">
+        <img src="/logo-96.webp" alt="شعار منصة التأسيس الذكي" width="40" height="40" />
+        <div>
+          <div class="brand-title">منصة التأسيس الذكي التعليمية</div>
+          <div class="brand-sub">المسابقة الرسمية عبر الموقع</div>
+        </div>
+      </a>
+      <div class="topbar-actions">
+        <div id="timerPill" class="timer-pill" aria-live="polite">⏱ <span id="timerText">15:00</span></div>
+        <button id="themeBtn" class="icon-btn" type="button" aria-label="تبديل المظهر الفاتح والداكن">🌙</button>
+      </div>
+    </div>
+    <div id="progressWrap" class="progress-wrap">
+      <div class="progress-meta">
+        <span id="activeSubjectLabel">—</span>
+        <span id="progressText">السؤال 1 من 10</span>
+      </div>
+      <div class="progress-track">
+        <div id="progressFill" class="progress-fill"></div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- VIEW 1: SETUP & REGISTRATION -->
+    <section id="setupView">
+      <div class="card hero-card">
+        <div class="hero-badge">🏆 المسابقة العلمية الرسمية</div>
+        <h1>اختبر مستواك وتنافس على الصدارة!</h1>
+        <p>اختر صفّك الدراسي وابدأ التحدي بمؤقت حي. تُحفظ إجابتك تلقائياً بوقت التسليم بالثانية لضمان العدالة وحسم التعادل بالأسرع.</p>
+        <div id="statusBanner" class="status-banner status-open">
+          <span class="status-dot"></span>
+          <span id="statusText">جارٍ التحقق من حالة المسابقة...</span>
+        </div>
+      </div>
+
+      <div id="setupAlert" class="alert" role="alert"></div>
+
+      <div class="card">
+        <div class="section-title">1️⃣ بيانات المشارك</div>
+        <div class="field">
+          <label for="studentName">الاسم الثلاثي *</label>
+          <input id="studentName" class="input" type="text" placeholder="مثال: أحمد محمد علي" autocomplete="name" />
+        </div>
+        <div class="field" style="margin-bottom:0;">
+          <label for="studentPhone">رقم الواتساب *</label>
+          <input id="studentPhone" class="input ltr" type="tel" inputmode="numeric" placeholder="77XXXXXXX" autocomplete="tel" />
+          <div class="hint">يُستخدم للتواصل مع الفائزين فقط ومنع تكرار المشاركة بنفس الرقم في نفس المادة.</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="section-title">2️⃣ اختر الصف الدراسي</div>
+        <div class="grid-2">
+          <button type="button" class="choice-card" id="gradeBtn9" data-grade="g9">
+            <div class="choice-top">
+              <span class="choice-icon">📘</span>
+              <span class="badge-time">مادة واحدة</span>
+            </div>
+            <div class="choice-title">الصف التاسع الأساسي</div>
+            <div class="choice-meta">الرياضيات — الوحدة الأولى (11 سؤالاً)</div>
+          </button>
+          <button type="button" class="choice-card" id="gradeBtn12" data-grade="g12">
+            <div class="choice-top">
+              <span class="choice-icon">🎓</span>
+              <span class="badge-time">4 مواد مستقلة</span>
+            </div>
+            <div class="choice-title">الصف الثالث الثانوي</div>
+            <div class="choice-meta">كيمياء • أحياء • فيزياء • إنجليزي</div>
+          </button>
+        </div>
+
+        <div id="subjectsSection" class="hidden" style="margin-top:16px; padding-top:14px; border-top:1px dashed var(--border);">
+          <div class="section-title">3️⃣ اختر المادة للبدء</div>
+          <div id="subjectsGrid" class="grid-2"></div>
+        </div>
+
+        <div style="margin-top:16px;">
+          <button id="startBtn" type="button" class="btn btn-primary" disabled>
+            ابدأ المسابقة الآن ←
+          </button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="section-title">📌 تعليمات سريعة</div>
+        <ul class="rules-list">
+          <li>مدة كل مادة <strong>15 دقيقة</strong>، وتُسلّم الإجابات تلقائياً فور انتهاء الوقت.</li>
+          <li>يحق لطلاب الصف الثالث الثانوي المشاركة في <strong>كل مادة على حدة</strong> بنفس البيانات.</li>
+          <li>لا تظهر الدرجة أو الإجابات الصحيحة بعد التسليم؛ تُعلن النتائج والفائزون رسمياً في قنوات المنصة.</li>
+          <li>في حال التعادل في الدرجة الكاملة، يُحسم الفوز بأسبقية ثانية التسليم.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- VIEW 2: QUIZ -->
+    <section id="quizView" class="hidden">
+      <div id="quizAlert" class="alert" role="alert"></div>
+
+      <div class="q-card">
+        <div id="qBadge" class="q-badge">السؤال 1</div>
+        <div id="qText" class="q-text"></div>
+      </div>
+
+      <div id="optionsList" class="options-list"></div>
+
+      <div class="nav-row">
+        <button id="prevBtn" type="button" class="btn btn-outline">→ السابق</button>
+        <button id="nextBtn" type="button" class="btn btn-gold">التالي ←</button>
+      </div>
+
+      <div id="dotsWrap" class="dots-wrap" aria-label="التنقل بين الأسئلة"></div>
+    </section>
+
+    <!-- VIEW 3: CONFIRMATION ONLY (NO SCORE / NO ANSWERS) -->
+    <section id="doneView" class="hidden">
+      <div class="card" style="text-align:center;">
+        <div class="success-icon">✓</div>
+        <h2 style="font-size:21px; font-weight:900; margin-bottom:6px;">تم استلام إجاباتك بنجاح!</h2>
+        <p style="font-size:14px; color:var(--muted); margin-bottom:16px;">
+          شكراً لمشاركتك في مسابقة منصة التأسيس الذكي التعليمية. تم حفظ إجابتك ووقت تسليمك بنجاح، وسيتم إعلان النتائج والفائزين في القنوات الرسمية للمنصة فور انتهاء المسابقة.
+        </p>
+
+        <div style="text-align:right; background:var(--bg); border:1px solid var(--border); border-radius:14px; padding:12px 14px; margin-bottom:16px;">
+          <div class="summary-row">
+            <span class="summary-label">المشارك</span>
+            <span id="doneName" class="summary-val">—</span>
+          </div>
+          <div class="summary-row">
+            <span class="summary-label">الصف والمادة</span>
+            <span id="doneSubject" class="summary-val">—</span>
+          </div>
+          <div class="summary-row">
+            <span class="summary-label">عدد الأسئلة المجابة</span>
+            <span id="doneAnswered" class="summary-val">—</span>
+          </div>
+          <div class="summary-row">
+            <span class="summary-label">وقت التسليم المسجّل</span>
+            <span id="doneTime" class="summary-val ltr">—</span>
+          </div>
+        </div>
+
+        <button id="anotherSubjectBtn" type="button" class="btn btn-primary hidden" style="margin-bottom:10px;">
+          اختيار مادة أخرى ←
+        </button>
+
+        <div class="links-grid">
+          <a href="https://t.me/onlinesmartincorporation" target="_blank" rel="noopener" class="btn btn-gold" style="font-size:13.5px;">قناة تيليجرام المنصة</a>
+          <a href="https://whatsapp.com/channel/0029VbDvo8Q2975L7DhakC3W" target="_blank" rel="noopener" class="btn btn-outline" style="font-size:13.5px;">قناة واتساب المنصة</a>
+        </div>
+        <div style="margin-top:12px;">
+          <a href="/" style="font-size:13px; font-weight:800; color:var(--muted); text-decoration:none;">← العودة إلى الصفحة الرئيسية</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="footer-note">
+      © منصة التأسيس الذكي التعليمية Online — <a href="/">الموقع الرسمي</a>
+    </div>
+  </main>
+
+  <!-- Submit Confirmation Modal -->
+  <div id="confirmModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-box">
+      <div style="font-size:34px; margin-bottom:6px;">📨</div>
+      <h3 id="modalTitle" style="font-size:18px; font-weight:900; margin-bottom:8px;">تأكيد تسليم الإجابات</h3>
+      <p id="modalMsg" style="font-size:13.5px; color:var(--muted); margin-bottom:16px;"></p>
+      <div class="nav-row">
+        <button id="cancelSubmitBtn" type="button" class="btn btn-outline">مراجعة</button>
+        <button id="confirmSubmitBtn" type="button" class="btn btn-gold">تسليم الآن</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzmQHqKGybZ4LfvLGu2hZmqmDBdmZHrZqgoSNTTOyWTj-UQljoZQuVDTM0l7cTWTRNsGA/exec";
+      var QUIZZES = {"g9_math": {"id": "g9_math", "grade": "الصف التاسع", "subject": "الرياضيات", "subtitle": "الوحدة الأولى", "sheetLabel": "تاسع - الرياضيات", "icon": "📐", "durationMin": 15, "lang": "ar", "questions": [{"type": "tf", "q": "إذا كانت المجموعة الأولى جزءاً من المجموعة الثانية، فإن جميع عناصر المجموعة الأولى تنتمي بالضرورة للمجموعة الثانية.", "options": ["صح (✓)", "خطأ (✗)"], "ans": 0}, {"type": "tf", "q": "العلاقة التي ترتبط فيها عناصر المجموعة بنفسها فقط تُسمى علاقة انعكاسية.", "options": ["صح (✓)", "خطأ (✗)"], "ans": 0}, {"type": "tf", "q": "العلاقة التي تكون انعكاسية ومتناظرة ومتعدية على مجموعة تُسمى علاقة تكافؤ.", "options": ["صح (✓)", "خطأ (✗)"], "ans": 0}, {"type": "tf", "q": "في التطبيق، يُشترط أن يرتبط كل عنصر من المجال بعنصر واحد فقط من المجال المقابل.", "options": ["صح (✓)", "خطأ (✗)"], "ans": 0}, {"type": "tf", "q": "العدد √2 يُعد عدداً نسبياً لأنه يمكن كتابته على صورة كسر عشري منتهٍ.", "options": ["صح (✓)", "خطأ (✗)"], "ans": 1}, {"type": "tf", "q": "الفترة العددية المغلقة [-3، 2] تشمل العددين -3 و 2 وجميع الأعداد الحقيقية المحصورة بينهما.", "options": ["صح (✓)", "خطأ (✗)"], "ans": 0}, {"type": "mcq", "q": "إذا كانت س = {2، 4، 6، 8} و ص = {6، 8، 10، 12}، فإن س / ص تساوي:", "options": ["{12، 10}", "{2، 4}", "{6، 8}", "{2، 4، 10، 12}"], "ans": 1}, {"type": "mcq", "q": "أي من المجموعات التالية تمثل فترة نصف مغلقة (نصف مفتوحة)؟", "options": ["[2، 3-]", "]2، 3-[", "]2، 3-]", "]∞-، ∞-["], "ans": 2}, {"type": "mcq", "q": "إذا كان التطبيق ت : س ← ص معرفاً بالقاعدة ت(س) = 2س + 1، وكان س = {1، 2، 3}، فإن مدى التطبيق هو:", "options": ["{1، 2، 3}", "{3، 5، 7}", "{2، 4، 6}", "{3، 6، 9}"], "ans": 1}, {"type": "mcq", "q": "أي من الأعداد التالية يُعد عدداً غير نسبي؟", "options": ["9 / 4", "0.333...", "√5", "-7"], "ans": 2}, {"type": "mcq", "q": "الصورة العامة لقاعدة التطبيق الخطي من ح إلى ح هي:", "options": ["ت(س) = س² + ب", "ت(س) = أ س + ب حيث أ، ب ∈ ح", "ت(س) = أ / س", "ت(س) = أ س³ + ب"], "ans": 1}]}, "g12_chem": {"id": "g12_chem", "grade": "الصف الثالث الثانوي", "subject": "الكيمياء", "subtitle": "الوحدة الأولى: العناصر الانتقالية والحديد", "sheetLabel": "ثالث ثانوي - الكيمياء", "icon": "🧪", "durationMin": 15, "lang": "ar", "questions": [{"type": "tf", "q": "عنصر ³⁰Zn أنشط من عنصر ²¹Sc.", "options": ["صح", "خطأ"], "ans": 1}, {"type": "mcq", "q": "العلاقة بين ²⁵Mn و ⁴³Tc أن كليهما ..........", "options": ["لهما نفس الدورة", "لهما نفس المجموعة", "لا فلزات", "عناصر مثالية"], "ans": 1}, {"type": "mcq", "q": "عند إضافة KSCN إلى محلول ملح الحديديك يتكون .....", "options": ["لون بني", "لون أحمر", "راسب أزرق", "راسب أخضر"], "ans": 1}, {"type": "mcq", "q": "الكاشف الذي يكون راسب أخضر عند إضافته إلى محلول FeCl₂ هو ........", "options": ["هيدروكسيد الصوديوم", "ثيوسيانات البوتاسيوم", "حديدوسيانيد البوتاسيوم", "حديديسيانيد البوتاسيوم"], "ans": 0}, {"type": "mcq", "q": "التركيب الإلكتروني للسلسلة الانتقالية الأولى .......", "options": ["[Rn] 6d¹⁻¹⁰ 7s²", "[Xe] 5d¹⁻¹⁰ 6s²", "[Kr] 4d¹⁻¹⁰ 5s²", "[Ar] 3d¹⁻¹⁰ 4s²"], "ans": 3, "optDir": "ltr"}, {"type": "mcq", "q": "يكون الحديد الثنائي راسب أزرق باهت عند تفاعله مع .......", "options": ["ثيوسيانات البوتاسيوم", "حديدوسيانيد البوتاسيوم", "هيدروكسيد الصوديوم", "حديدي سيانيد البوتاسيوم"], "ans": 1}, {"type": "mcq", "q": "قطعة حديد (25 سم³) يصبح حجمها بعد الانصهار ....... سم³", "options": ["25.4", "25.1", "26.1", "21.6"], "ans": 2, "optDir": "ltr"}, {"type": "mcq", "q": "Fe₃O₄ + CO ──▶ 3.......... + CO₂", "qDir": "ltr", "options": ["Fe₂O₃", "Fe₂O₃·nH₂O", "FeO", "Fe"], "ans": 2, "optDir": "ltr"}, {"type": "mcq", "q": "يتفاعل الحديد مع حمض الكبريتيك المخفف مكوناً هيدروجين + ...........", "options": ["FeS", "FeSO₄", "Fe₂(SO₄)₃", "FeSO₃"], "ans": 1, "optDir": "ltr"}, {"type": "mcq", "q": "نسبة الكربون الموجودة في الحديد الفضي هي ..........%", "options": ["1", "2", "4", "3"], "ans": 2}]}, "g12_bio": {"id": "g12_bio", "grade": "الصف الثالث الثانوي", "subject": "الأحياء", "subtitle": "الوحدة الرابعة", "sheetLabel": "ثالث ثانوي - الأحياء", "icon": "🧬", "durationMin": 15, "lang": "ar", "questions": [{"type": "mcq", "q": "أي فصائل الدم الآتية يُطلق عليها مستقبل عام؟", "options": ["O", "A", "AB", "B"], "ans": 2}, {"type": "mcq", "q": "توارث فصيلة الدم (AB) في حالة هجينة تدل على سيادة ....", "options": ["مشتركة", "تامة", "تراكمية", "ناقصة"], "ans": 0}, {"type": "mcq", "q": "يطلق على انفكاك بعض الجينات وانتقالها من الكروموسوم الذي يحملها إلى الكروموسوم المقابل له:", "options": ["الارتباط التام.", "الجينات المميتة.", "الجينات التراكمية.", "العبور الوراثي."], "ans": 3}, {"type": "mcq", "q": "الطيور تنتمي إلى النمط الكروموسومي الجنسي (ZW - ZZ)، وينتمي إلى النمط (XX - XY):", "options": ["النطاط.", "ذبابة الفاكهة.", "النملة.", "النحلة."], "ans": 1}, {"type": "mcq", "q": "نتيجة تزاوج فأر أصفر غير نقي مع فأر أصفر غير نقي كلاهما هجين هي (2) أصفر : (1) أسود بسبب:", "options": ["جينات مميتة.", "مرتبطة بالجنس.", "جينات مترابطة.", "متأثرة بالجنس."], "ans": 0}, {"type": "mcq", "q": "كم عدد التراكيب الجينية لعامل رايزيس الموجب؟", "options": ["واحد.", "اثنان.", "ثلاثة.", "أربعة"], "ans": 1}, {"type": "mcq", "q": "التركيب الجيني (HᶠHᶠ) لمصاب مرض:", "options": ["عمى الألوان.", "السكري.", "الثلاسيميا الكاملة.", "سيولة الدم."], "ans": 2}, {"type": "mcq", "q": "الصفات الآتية مرتبطة بالكروموسوم (X) ما عدا:", "options": ["عمى الألوان الأحمر.", "الشعر الكثيف في الأذن.", "عمى الألوان الأخضر.", "سيولة الدم."], "ans": 1}, {"type": "mcq", "q": "أي مما يأتي يعد مثالاً تطبيقياً لقانون مندل الأول؟", "options": ["عمى اللون الأحمر.", "الأنف المدببة والمفلطحة.", "سيولة الدم.", "فقر دم البحر المتوسط."], "ans": 3}, {"type": "tf", "q": "الشخص غير المصاب بالثلاسيميا تركيبه الجيني (HᴬHᴬ) والشخص المصاب بدرجة قليلة تركيبه الجيني (HᴬHᶠ).", "options": ["صح", "خطأ"], "ans": 0}, {"type": "tf", "q": "في الوراثة المندلية زوجان تركيبهم الجيني لصفة ما (Gg) فإن احتمال ظهور التركيب الجيني (GG) في الأبناء يكون بنسبة 50%.", "options": ["صح", "خطأ"], "ans": 1}, {"type": "tf", "q": "قانون مندل الأول يدرس زوجين من الصفات المتضادة، وقانونه الثاني يدرس زوجاً واحداً.", "options": ["صح", "خطأ"], "ans": 1}]}, "g12_phys": {"id": "g12_phys", "grade": "الصف الثالث الثانوي", "subject": "الفيزياء", "subtitle": "الوحدة الأولى", "sheetLabel": "ثالث ثانوي - الفيزياء", "icon": "⚡", "durationMin": 15, "lang": "ar", "questions": [{"type": "mcq", "q": "عجلة المقذوف الرأسية (الصاعدة) تساوي:", "options": ["٩٫٨ م/ث²", "−٩٫٨ م/ث²", "صفر م/ث²", "١٩٫٦ م/ث²"], "ans": 1}, {"type": "mcq", "q": "وحدة كمية التحرك الخطي هي:", "options": ["كيلوجرام × متر / ثانية².", "كيلوجرام × متر / ثانية.", "كيلوجرام / متر.", "كيلوجرام × متر² / ثانية."], "ans": 1}, {"type": "mcq", "q": "تحسب كمية التحرك الزاوي من العلاقة التالية:", "options": ["الكتلة × السرعة.", "السرعة × الكتلة.", "عزم القصور الذاتي × السرعة الزاوية.", "السرعة الزاوية ÷ عزم القصور الذاتي."], "ans": 2}, {"type": "mcq", "q": "ما القانون الذي يحسب كمية التحرك الخطي؟", "options": ["الكتلة × السرعة.", "الكتلة ÷ السرعة.", "القوة × الزمن.", "الكتلة × التسارع."], "ans": 0}, {"type": "mcq", "q": "ما وحدة قياس كمية التحرك الزاوي في النظام الدولي؟", "options": ["كيلوجرام × متر / ثانية.", "كيلوجرام × متر² / ثانية.", "نيوتن / متر.", "كيلوجرام × متر / ثانية²."], "ans": 1}, {"type": "mcq", "q": "مقذوف ذروة قذفه تساوي مداه الأفقي، فإن الزاوية التي قُذف بها تساوي:", "options": ["30°", "50°", "67°", "76°"], "ans": 3}, {"type": "mcq", "q": "مقذوف ذروة قذفه 20 م ومداه الأفقي (80 / √3) م، فإن زاوية قذفه (هـ) =", "options": ["90°", "60°", "45°", "30°"], "ans": 1}, {"type": "mcq", "q": "وحدة قياس الكمية (ك × ع² / ق) هي وحدة قياس:", "options": ["مسافة", "زمن", "كتلة", "سرعة"], "ans": 0}, {"type": "mcq", "q": "أقل سرعة يمتلكها الجسم المقذوف (ع ح) على مسار حركته تكون عند نقطة:", "options": ["قذفه", "الذروة", "المدى الأفقي", "نصف الذروة"], "ans": 1}, {"type": "mcq", "q": "قمران صناعيان يدوران حول الأرض على نفس الارتفاع، وكانت كتلة الأول ضعف كتلة الثاني، فإن النسبة بين سرعة الأول إلى سرعة الثاني تساوي:", "options": ["1 : 2", "1 : 1", "2 : 1", "3 : 2"], "ans": 1}]}, "g12_eng": {"id": "g12_eng", "grade": "الصف الثالث الثانوي", "subject": "اللغة الإنجليزية", "subtitle": "Unit 1", "sheetLabel": "ثالث ثانوي - الإنجليزية", "icon": "🇬🇧", "durationMin": 15, "lang": "en", "questions": [{"type": "mcq", "q": "A solution with a pH value of 13 is a very strong ________.", "options": ["acid", "alkali", "salt", "neutral"], "ans": 1}, {"type": "mcq", "q": "Most birds are covered ________ feathers to help them fly.", "options": ["of", "from", "in", "on"], "ans": 2}, {"type": "mcq", "q": "From the window, we saw the river ________ through the valley.", "options": ["flows", "flowed", "to flow", "flowing"], "ans": 3}, {"type": "mcq", "q": "My new bag is the same ________ as yours.", "options": ["heavy", "heavier", "weight", "heavily"], "ans": 2}, {"type": "mcq", "q": "As we drove up the mountain, the road became narrower and ________.", "options": ["narrow", "narrower", "narrowest", "narrowly"], "ans": 1}, {"type": "mcq", "q": "A donkey is not ________ a camel in carrying heavy loads across the desert.", "options": ["strong as", "stronger as", "as strong as", "as strong than"], "ans": 2}, {"type": "mcq", "q": "________ his brother, who loves swimming, Tariq prefers reading indoors.", "options": ["Like", "Unlike", "As", "Same"], "ans": 1}, {"type": "mcq", "q": "These cooking spoons are made ________ wood, so they do not get hot quickly.", "options": ["in", "of", "off", "by"], "ans": 1}, {"type": "mcq", "q": "An alkali turns red litmus paper ________.", "options": ["blue", "yellow", "green", "orange"], "ans": 0}, {"type": "mcq", "q": "Water freezes and turns into a solid when its temperature drops below ________.", "options": ["100°C", "50°C", "10°C", "0°C"], "ans": 3}]}};
+      var AR_KEYS = ["أ", "ب", "ج", "د"];
+      var EN_KEYS = ["a", "b", "c", "d"];
+      var STORAGE_DONE = "sf_contest_done_v1";
+      var STORAGE_PROFILE = "sf_contest_profile_v1";
+
+      var isContestOpen = true;
+      var selectedGrade = null;
+      var selectedQuizId = null;
+      var currentQuiz = null;
+      var currentIndex = 0;
+      var answers = [];
+      var timerInterval = null;
+      var remainingSec = 0;
+      var startEpoch = 0;
+      var isSubmitting = false;
+
+      function el(id) { return document.getElementById(id); }
+
+      function loadDoneMap() {
+        try { return JSON.parse(localStorage.getItem(STORAGE_DONE) || "{}"); } catch (e) { return {}; }
+      }
+      function saveDone(quizId, phone) {
+        var map = loadDoneMap();
+        map[quizId + "::" + normalizePhone(phone)] = true;
+        try { localStorage.setItem(STORAGE_DONE, JSON.stringify(map)); } catch (e) {}
+      }
+      function isDoneLocally(quizId, phone) {
+        if (!phone) return false;
+        var map = loadDoneMap();
+        return !!map[quizId + "::" + normalizePhone(phone)];
+      }
+
+      function normalizePhone(raw) {
+        var s = String(raw || "");
+        var ar = "٠١٢٣٤٥٦٧٨٩";
+        for (var i = 0; i < 10; i++) s = s.split(ar[i]).join(String(i));
+        s = s.replace(/\D/g, "");
+        if (s.indexOf("00967") === 0) s = s.slice(5);
+        else if (s.indexOf("967") === 0 && s.length > 9) s = s.slice(3);
+        return s;
+      }
+
+      function loadProfile() {
+        try {
+          var p = JSON.parse(localStorage.getItem(STORAGE_PROFILE) || "{}");
+          if (p.name) el("studentName").value = p.name;
+          if (p.phone) el("studentPhone").value = p.phone;
+        } catch (e) {}
+      }
+      function saveProfile(name, phone) {
+        try { localStorage.setItem(STORAGE_PROFILE, JSON.stringify({ name: name, phone: phone })); } catch (e) {}
+      }
+
+      function showAlert(id, msg) {
+        var box = el(id);
+        box.textContent = msg;
+        box.classList.add("show");
+      }
+      function clearAlert(id) {
+        var box = el(id);
+        box.textContent = "";
+        box.classList.remove("show");
+      }
+
+      // Theme toggle
+      (function initTheme() {
+        var saved = localStorage.getItem("sf_theme");
+        if (saved === "dark" || saved === "light") {
+          document.documentElement.setAttribute("data-theme", saved);
+        }
+        function updateIcon() {
+          var dark = document.documentElement.getAttribute("data-theme") === "dark";
+          el("themeBtn").textContent = dark ? "☀️" : "🌙";
+        }
+        updateIcon();
+        el("themeBtn").addEventListener("click", function () {
+          var cur = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+          document.documentElement.setAttribute("data-theme", cur);
+          try { localStorage.setItem("sf_theme", cur); } catch (e) {}
+          updateIcon();
+        });
+      })();
+
+      // Check contest open/closed status from Google Sheets
+      function checkContestStatus() {
+        var banner = el("statusBanner");
+        var text = el("statusText");
+        fetch(APPS_SCRIPT_URL, { method: "GET" })
+          .then(function (r) { return r.json(); })
+          .then(function (data) {
+            if (data && data.ok && data.isOpen === false) {
+              isContestOpen = false;
+              banner.className = "status-banner status-closed";
+              text.textContent = "تم إغلاق استقبال الإجابات لهذه المسابقة حالياً.";
+              updateStartBtn();
+            } else {
+              isContestOpen = true;
+              banner.className = "status-banner status-open";
+              text.textContent = "المسابقة مفتوحة الآن — يمكنك الدخول والحل مباشرة.";
+              updateStartBtn();
+            }
+          })
+          .catch(function () {
+            isContestOpen = true;
+            banner.className = "status-banner status-open";
+            text.textContent = "المسابقة جاهزة — تأكد من اتصال الإنترنت عند التسليم.";
+            updateStartBtn();
+          });
+      }
+
+      function renderSubjects() {
+        var sec = el("subjectsSection");
+        var grid = el("subjectsGrid");
+        if (!selectedGrade) {
+          sec.classList.add("hidden");
+          return;
+        }
+        var list = selectedGrade === "g9"
+          ? [QUIZZES.g9_math]
+          : [QUIZZES.g12_chem, QUIZZES.g12_bio, QUIZZES.g12_phys, QUIZZES.g12_eng];
+        var phone = normalizePhone(el("studentPhone").value);
+        grid.innerHTML = "";
+        list.forEach(function (q) {
+          var done = isDoneLocally(q.id, phone);
+          var btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "choice-card" + (selectedQuizId === q.id ? " selected" : "") + (done ? " done" : "");
+          btn.innerHTML =
+            '<div class="choice-top">' +
+              '<span class="choice-icon">' + q.icon + '</span>' +
+              (done
+                ? '<span class="badge-done">تمت المشاركة ✓</span>'
+                : '<span class="badge-time">' + q.durationMin + ' دقيقة</span>') +
+            '</div>' +
+            '<div class="choice-title">' + q.subject + '</div>' +
+            '<div class="choice-meta">' + q.subtitle + ' • ' + q.questions.length + ' سؤال</div>';
+          btn.addEventListener("click", function () {
+            selectedQuizId = q.id;
+            renderSubjects();
+            updateStartBtn();
+          });
+          grid.appendChild(btn);
+        });
+        sec.classList.remove("hidden");
+      }
+
+      function updateStartBtn() {
+        var btn = el("startBtn");
+        btn.disabled = !isContestOpen || !selectedQuizId;
+        if (!isContestOpen) {
+          btn.textContent = "تم إغلاق المسابقة";
+        } else if (selectedQuizId && QUIZZES[selectedQuizId]) {
+          btn.textContent = "ابدأ اختبار " + QUIZZES[selectedQuizId].subject + " الآن ←";
+        } else {
+          btn.textContent = "ابدأ المسابقة الآن ←";
+        }
+      }
+
+      el("gradeBtn9").addEventListener("click", function () {
+        selectedGrade = "g9";
+        selectedQuizId = "g9_math";
+        el("gradeBtn9").classList.add("selected");
+        el("gradeBtn12").classList.remove("selected");
+        clearAlert("setupAlert");
+        renderSubjects();
+        updateStartBtn();
+      });
+
+      el("gradeBtn12").addEventListener("click", function () {
+        selectedGrade = "g12";
+        if (selectedQuizId === "g9_math") selectedQuizId = null;
+        el("gradeBtn12").classList.add("selected");
+        el("gradeBtn9").classList.remove("selected");
+        clearAlert("setupAlert");
+        renderSubjects();
+        updateStartBtn();
+      });
+
+      el("studentPhone").addEventListener("input", function () {
+        if (selectedGrade) renderSubjects();
+      });
+
+      // Start Quiz
+      el("startBtn").addEventListener("click", function () {
+        clearAlert("setupAlert");
+        var name = el("studentName").value.trim();
+        var phone = normalizePhone(el("studentPhone").value);
+        if (!isContestOpen) {
+          showAlert("setupAlert", "عذراً، تم إغلاق استقبال الإجابات لهذه المسابقة.");
+          return;
+        }
+        if (name.split(/\s+/).length < 2 || name.length < 5) {
+          showAlert("setupAlert", "يرجى إدخال اسمك الثلاثي بشكل صحيح.");
+          el("studentName").focus();
+          return;
+        }
+        if (phone.length < 9) {
+          showAlert("setupAlert", "يرجى إدخال رقم واتساب يمني صحيح (9 أرقام مثل 77XXXXXXX).");
+          el("studentPhone").focus();
+          return;
+        }
+        if (!selectedQuizId || !QUIZZES[selectedQuizId]) {
+          showAlert("setupAlert", "يرجى اختيار المادة أولاً.");
+          return;
+        }
+        if (isDoneLocally(selectedQuizId, phone)) {
+          showAlert("setupAlert", "لقد أرسلت إجابتك في هذه المادة مسبقاً من هذا الجهاز.");
+          return;
+        }
+
+        saveProfile(name, phone);
+        currentQuiz = QUIZZES[selectedQuizId];
+        currentIndex = 0;
+        answers = new Array(currentQuiz.questions.length).fill(null);
+        remainingSec = currentQuiz.durationMin * 60;
+        startEpoch = Date.now();
+
+        el("setupView").classList.add("hidden");
+        el("doneView").classList.add("hidden");
+        el("quizView").classList.remove("hidden");
+        el("timerPill").classList.add("show");
+        el("progressWrap").classList.add("show");
+        el("activeSubjectLabel").textContent = currentQuiz.grade + " • " + currentQuiz.subject;
+        clearAlert("quizAlert");
+
+        renderQuestion();
+        startTimer();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+
+      function formatTime(sec) {
+        var s = Math.max(0, sec);
+        var m = Math.floor(s / 60);
+        var r = s % 60;
+        return (m < 10 ? "0" : "") + m + ":" + (r < 10 ? "0" : "") + r;
+      }
+
+      function startTimer() {
+        stopTimer();
+        el("timerText").textContent = formatTime(remainingSec);
+        el("timerPill").classList.toggle("urgent", remainingSec <= 120);
+        timerInterval = setInterval(function () {
+          remainingSec--;
+          el("timerText").textContent = formatTime(remainingSec);
+          if (remainingSec <= 120) el("timerPill").classList.add("urgent");
+          if (remainingSec <= 0) {
+            stopTimer();
+            submitQuiz(true);
+          }
+        }, 1000);
+      }
+
+      function stopTimer() {
+        if (timerInterval) {
+          clearInterval(timerInterval);
+          timerInterval = null;
+        }
+      }
+
+      function renderQuestion() {
+        var q = currentQuiz.questions[currentIndex];
+        var total = currentQuiz.questions.length;
+        var isEn = currentQuiz.lang === "en";
+        var qIsLtr = isEn || q.qDir === "ltr";
+        var optIsLtr = isEn || q.optDir === "ltr";
+        var keys = optIsLtr ? EN_KEYS : AR_KEYS;
+
+        el("progressText").textContent = "السؤال " + (currentIndex + 1) + " من " + total;
+        el("progressFill").style.width = Math.round(((currentIndex + 1) / total) * 100) + "%";
+
+        el("qBadge").textContent = (q.type === "tf" ? "صح أو خطأ • " : "اختيار من متعدد • ") + "السؤال " + (currentIndex + 1);
+        var qTextEl = el("qText");
+        qTextEl.textContent = q.q;
+        qTextEl.className = "q-text" + (qIsLtr ? " ltr" : "");
+
+        var list = el("optionsList");
+        list.innerHTML = "";
+        q.options.forEach(function (opt, idx) {
+          var btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "opt-btn" + (optIsLtr ? " ltr" : "") + (answers[currentIndex] === idx ? " active" : "");
+          var keyLabel = q.type === "tf" ? (idx === 0 ? "✓" : "✗") : keys[idx];
+          btn.innerHTML = '<span class="opt-key">' + keyLabel + '</span><span class="opt-label"></span>';
+          btn.querySelector(".opt-label").textContent = opt;
+          btn.addEventListener("click", function () {
+            answers[currentIndex] = idx;
+            renderQuestion();
+          });
+          list.appendChild(btn);
+        });
+
+        el("prevBtn").disabled = currentIndex === 0;
+        var nextBtn = el("nextBtn");
+        if (currentIndex === total - 1) {
+          nextBtn.textContent = "تسليم الإجابات ✓";
+        } else {
+          nextBtn.textContent = "التالي ←";
+        }
+
+        // Dots
+        var dots = el("dotsWrap");
+        dots.innerHTML = "";
+        for (var i = 0; i < total; i++) {
+          (function (idx) {
+            var d = document.createElement("button");
+            d.type = "button";
+            d.className = "q-dot" + (answers[idx] !== null ? " answered" : "") + (idx === currentIndex ? " current" : "");
+            d.textContent = String(idx + 1);
+            d.setAttribute("aria-label", "الانتقال إلى السؤال " + (idx + 1));
+            d.addEventListener("click", function () {
+              currentIndex = idx;
+              renderQuestion();
+            });
+            dots.appendChild(d);
+          })(i);
+        }
+      }
+
+      el("prevBtn").addEventListener("click", function () {
+        if (currentIndex > 0) {
+          currentIndex--;
+          renderQuestion();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+      });
+
+      el("nextBtn").addEventListener("click", function () {
+        if (currentIndex < currentQuiz.questions.length - 1) {
+          currentIndex++;
+          renderQuestion();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        } else {
+          var unanswered = answers.filter(function (a) { return a === null; }).length;
+          el("modalMsg").textContent = unanswered > 0
+            ? "لديك " + unanswered + " سؤال لم تجب عنه بعد. هل تريد التسليم الآن أم المراجعة؟"
+            : "أجبت على جميع الأسئلة بنجاح. هل أنت مستعد لتسليم إجاباتك النهائية؟";
+          el("confirmModal").classList.add("show");
+        }
+      });
+
+      el("cancelSubmitBtn").addEventListener("click", function () {
+        el("confirmModal").classList.remove("show");
+      });
+      el("confirmSubmitBtn").addEventListener("click", function () {
+        el("confirmModal").classList.remove("show");
+        submitQuiz(false);
+      });
+
+      function submitQuiz(autoExpired) {
+        if (isSubmitting) return;
+        isSubmitting = true;
+        stopTimer();
+        clearAlert("quizAlert");
+
+        var nextBtn = el("nextBtn");
+        var prevBtn = el("prevBtn");
+        nextBtn.disabled = true;
+        prevBtn.disabled = true;
+        nextBtn.textContent = "جارٍ الإرسال والحفظ...";
+
+        var name = el("studentName").value.trim();
+        var phone = normalizePhone(el("studentPhone").value);
+        var score = 0;
+        var answeredCount = 0;
+        for (var i = 0; i < currentQuiz.questions.length; i++) {
+          if (answers[i] !== null) {
+            answeredCount++;
+            if (answers[i] === currentQuiz.questions[i].ans) score++;
+          }
+        }
+        var durationSec = Math.max(1, Math.round((Date.now() - startEpoch) / 1000));
+
+        var payload = {
+          name: name,
+          grade: currentQuiz.sheetLabel,
+          phone: phone,
+          score: score,
+          total: currentQuiz.questions.length,
+          durationSec: durationSec
+        };
+
+        fetch(APPS_SCRIPT_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload)
+        })
+          .then(function (res) { return res.json(); })
+          .then(function (data) {
+            isSubmitting = false;
+            if (data && data.ok) {
+              saveDone(currentQuiz.id, phone);
+              showDoneView(name, currentQuiz.sheetLabel, answeredCount, currentQuiz.questions.length, data.timestamp || new Date().toLocaleTimeString("ar-YE"));
+            } else if (data && data.code === "CLOSED") {
+              showAlert("quizAlert", data.message || "تم إغلاق استقبال الإجابات لهذه المسابقة.");
+              nextBtn.disabled = false;
+              prevBtn.disabled = false;
+              nextBtn.textContent = "المسابقة مغلقة";
+            } else if (data && data.code === "DUPLICATE") {
+              saveDone(currentQuiz.id, phone);
+              showAlert("quizAlert", data.message || "تم تسجيل مشاركة سابقة بهذا الرقم بالفعل.");
+              nextBtn.disabled = false;
+              prevBtn.disabled = false;
+              nextBtn.textContent = "تم التسجيل مسبقاً";
+            } else {
+              showAlert("quizAlert", (data && data.message) || "حدث خطأ أثناء الحفظ. تحقق من الإنترنت وحاول التسليم مرة أخرى.");
+              nextBtn.disabled = false;
+              prevBtn.disabled = false;
+              nextBtn.textContent = "إعادة التسليم ✓";
+              if (!autoExpired && remainingSec > 0) startTimer();
+            }
+          })
+          .catch(function () {
+            isSubmitting = false;
+            showAlert("quizAlert", "تعذّر الاتصال بجدول النتائج. تحقق من اتصال الإنترنت واضغط إعادة التسليم.");
+            nextBtn.disabled = false;
+            prevBtn.disabled = false;
+            nextBtn.textContent = "إعادة التسليم ✓";
+            if (!autoExpired && remainingSec > 0) startTimer();
+          });
+      }
+
+      function showDoneView(name, label, answered, total, timestamp) {
+        el("quizView").classList.add("hidden");
+        el("timerPill").classList.remove("show");
+        el("progressWrap").classList.remove("show");
+        el("doneView").classList.remove("hidden");
+
+        el("doneName").textContent = name;
+        el("doneSubject").textContent = label;
+        el("doneAnswered").textContent = answered + " من " + total;
+        el("doneTime").textContent = timestamp;
+
+        var anotherBtn = el("anotherSubjectBtn");
+        if (selectedGrade === "g12") {
+          var phone = normalizePhone(el("studentPhone").value);
+          var remaining = [QUIZZES.g12_chem, QUIZZES.g12_bio, QUIZZES.g12_phys, QUIZZES.g12_eng]
+            .filter(function (q) { return !isDoneLocally(q.id, phone); });
+          if (remaining.length > 0) {
+            anotherBtn.classList.remove("hidden");
+            anotherBtn.textContent = "المشاركة في مادة أخرى (متبقي " + remaining.length + ") ←";
+          } else {
+            anotherBtn.classList.add("hidden");
+          }
+        } else {
+          anotherBtn.classList.add("hidden");
+        }
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      el("anotherSubjectBtn").addEventListener("click", function () {
+        selectedQuizId = null;
+        el("doneView").classList.add("hidden");
+        el("setupView").classList.remove("hidden");
+        renderSubjects();
+        updateStartBtn();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+
+      loadProfile();
+      checkContestStatus();
+    })();
+  </script>
+</body>
+</html>
