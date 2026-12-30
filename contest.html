@@ -82,7 +82,12 @@
       gap: 10px;
       text-decoration: none;
       color: #fff;
+      flex: 1;
       min-width: 0;
+    }
+    .brand > div {
+      min-width: 0;
+      overflow: hidden;
     }
     .brand img {
       width: 40px;
@@ -104,6 +109,19 @@
       font-size: 11px;
       color: #FCD34D;
       font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    @media (max-width: 440px) {
+      .topbar-inner { padding: 8px 12px; gap: 6px; }
+      .brand { gap: 8px; }
+      .brand img { width: 34px; height: 34px; border-radius: 8px; }
+      .brand-title { font-size: 12.5px; }
+      .brand-sub { font-size: 10.5px; }
+      .topbar-actions { gap: 6px; }
+      .timer-pill { padding: 4px 9px; font-size: 12.5px; gap: 4px; }
+      .icon-btn { width: 34px; height: 34px; font-size: 15px; }
     }
     .topbar-actions {
       display: flex;
@@ -589,6 +607,47 @@
       text-decoration: none;
     }
     [data-theme="dark"] .footer-note a { color: #FCD34D; }
+
+    .countdown-box {
+      margin-top: 14px;
+      padding: 14px;
+      border-radius: 16px;
+      background: rgba(245, 158, 11, 0.14);
+      border: 1.5px solid rgba(245, 158, 11, 0.65);
+      text-align: center;
+    }
+    .countdown-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: #FCD34D;
+      margin-bottom: 10px;
+    }
+    .countdown-grid {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      direction: ltr;
+    }
+    .cd-cell {
+      min-width: 70px;
+      padding: 8px 10px;
+      border-radius: 12px;
+      background: rgba(11, 19, 43, 0.72);
+      border: 1px solid rgba(245, 158, 11, 0.45);
+    }
+    .cd-num {
+      font-size: 24px;
+      font-weight: 900;
+      color: #FFFFFF;
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+    }
+    .cd-lbl {
+      font-size: 11px;
+      font-weight: 700;
+      color: #FCD34D;
+      margin-top: 3px;
+    }
   </style>
 </head>
 <body>
@@ -624,6 +683,14 @@
         <div class="hero-badge">🏆 المسابقة العلمية الرسمية</div>
         <h1>اختبر مستواك وتنافس على الصدارة!</h1>
         <p>اختر صفّك الدراسي وابدأ التحدي بمؤقت حي. تُحفظ إجابتك تلقائياً بوقت التسليم بالثانية لضمان العدالة وحسم التعادل بالأسرع.</p>
+        <div id="countdownBox" class="countdown-box hidden" aria-live="polite">
+          <div class="countdown-title">⏳ تبدأ المسابقة الليلة الساعة 9:30 مساءً بتوقيت صنعاء</div>
+          <div class="countdown-grid">
+            <div class="cd-cell"><div id="cdHours" class="cd-num">00</div><div class="cd-lbl">ساعة</div></div>
+            <div class="cd-cell"><div id="cdMins" class="cd-num">00</div><div class="cd-lbl">دقيقة</div></div>
+            <div class="cd-cell"><div id="cdSecs" class="cd-num">00</div><div class="cd-lbl">ثانية</div></div>
+          </div>
+        </div>
         <div id="statusBanner" class="status-banner status-open">
           <span class="status-dot"></span>
           <span id="statusText">جارٍ التحقق من حالة المسابقة...</span>
@@ -777,7 +844,13 @@
       var STORAGE_DONE = "sf_contest_done_v1";
       var STORAGE_PROFILE = "sf_contest_profile_v1";
 
+      var CONTEST_START_MS = new Date("2026-12-30T21:30:00+03:00").getTime();
+      var IS_ADMIN_PREVIEW = (function () {
+        try { return new URLSearchParams(window.location.search).get("preview") === "jabr2026"; } catch (e) { return false; }
+      })();
       var isContestOpen = true;
+      var hasStarted = IS_ADMIN_PREVIEW || Date.now() >= CONTEST_START_MS;
+      var countdownInterval = null;
       var selectedGrade = null;
       var selectedQuizId = null;
       var currentQuiz = null;
@@ -862,23 +935,12 @@
         fetch(APPS_SCRIPT_URL, { method: "GET" })
           .then(function (r) { return r.json(); })
           .then(function (data) {
-            if (data && data.ok && data.isOpen === false) {
-              isContestOpen = false;
-              banner.className = "status-banner status-closed";
-              text.textContent = "تم إغلاق استقبال الإجابات لهذه المسابقة حالياً.";
-              updateStartBtn();
-            } else {
-              isContestOpen = true;
-              banner.className = "status-banner status-open";
-              text.textContent = "المسابقة مفتوحة الآن — يمكنك الدخول والحل مباشرة.";
-              updateStartBtn();
-            }
+            isContestOpen = !(data && data.ok && data.isOpen === false);
+            updateStatusUI();
           })
           .catch(function () {
             isContestOpen = true;
-            banner.className = "status-banner status-open";
-            text.textContent = "المسابقة جاهزة — تأكد من اتصال الإنترنت عند التسليم.";
-            updateStartBtn();
+            updateStatusUI();
           });
       }
 
@@ -920,13 +982,84 @@
 
       function updateStartBtn() {
         var btn = el("startBtn");
-        btn.disabled = !isContestOpen || !selectedQuizId;
         if (!isContestOpen) {
+          btn.disabled = true;
           btn.textContent = "تم إغلاق المسابقة";
-        } else if (selectedQuizId && QUIZZES[selectedQuizId]) {
+          return;
+        }
+        if (!hasStarted) {
+          btn.disabled = true;
+          var diff = Math.max(0, Math.ceil((CONTEST_START_MS - Date.now()) / 1000));
+          var h = Math.floor(diff / 3600);
+          var m = Math.floor((diff % 3600) / 60);
+          var s = diff % 60;
+          var pad = function (n) { return (n < 10 ? "0" : "") + n; };
+          btn.textContent = "🔒 تبدأ الساعة 9:30 مساءً (متبقي " + pad(h) + ":" + pad(m) + ":" + pad(s) + ")";
+          return;
+        }
+        btn.disabled = !selectedQuizId;
+        if (selectedQuizId && QUIZZES[selectedQuizId]) {
           btn.textContent = "ابدأ اختبار " + QUIZZES[selectedQuizId].subject + " الآن ←";
         } else {
           btn.textContent = "ابدأ المسابقة الآن ←";
+        }
+      }
+
+      function updateStatusUI() {
+        var banner = el("statusBanner");
+        var text = el("statusText");
+        var cdBox = el("countdownBox");
+        if (!isContestOpen) {
+          cdBox.classList.add("hidden");
+          banner.className = "status-banner status-closed";
+          text.textContent = "تم إغلاق استقبال الإجابات لهذه المسابقة حالياً.";
+        } else if (!hasStarted) {
+          cdBox.classList.remove("hidden");
+          banner.className = "status-banner status-open";
+          text.textContent = "جهّز بياناتك واختر الصف والمادة الآن — سيُفتح زر البدء تلقائياً الساعة 9:30 مساءً.";
+        } else if (IS_ADMIN_PREVIEW && Date.now() < CONTEST_START_MS) {
+          cdBox.classList.add("hidden");
+          banner.className = "status-banner status-open";
+          text.textContent = "وضع معاينة المشرف مفعّل — يمكنك اختبار المسابقة وإرسال النتائج الآن قبل 9:30 مساءً.";
+        } else {
+          cdBox.classList.add("hidden");
+          banner.className = "status-banner status-open";
+          text.textContent = "المسابقة مفتوحة الآن — يمكنك الدخول والحل مباشرة.";
+        }
+        updateStartBtn();
+      }
+
+      function startLaunchCountdown() {
+        if (IS_ADMIN_PREVIEW) {
+          hasStarted = true;
+          updateStatusUI();
+          return;
+        }
+        function tick() {
+          var diffMs = CONTEST_START_MS - Date.now();
+          if (diffMs <= 0) {
+            hasStarted = true;
+            if (countdownInterval) {
+              clearInterval(countdownInterval);
+              countdownInterval = null;
+            }
+            updateStatusUI();
+            return;
+          }
+          hasStarted = false;
+          var sec = Math.ceil(diffMs / 1000);
+          var h = Math.floor(sec / 3600);
+          var m = Math.floor((sec % 3600) / 60);
+          var s = sec % 60;
+          var pad = function (n) { return (n < 10 ? "0" : "") + n; };
+          el("cdHours").textContent = pad(h);
+          el("cdMins").textContent = pad(m);
+          el("cdSecs").textContent = pad(s);
+          updateStatusUI();
+        }
+        tick();
+        if (!hasStarted) {
+          countdownInterval = setInterval(tick, 1000);
         }
       }
 
@@ -963,6 +1096,10 @@
           showAlert("setupAlert", "عذراً، تم إغلاق استقبال الإجابات لهذه المسابقة.");
           return;
         }
+        if (!IS_ADMIN_PREVIEW && Date.now() < CONTEST_START_MS) {
+          showAlert("setupAlert", "لم يحن موعد البدء بعد — تفتح المسابقة الليلة الساعة 9:30 مساءً بتوقيت صنعاء.");
+          return;
+        }
         if (name.split(/\s+/).length < 2 || name.length < 5) {
           showAlert("setupAlert", "يرجى إدخال اسمك الثلاثي بشكل صحيح.");
           el("studentName").focus();
@@ -996,6 +1133,9 @@
         el("progressWrap").classList.add("show");
         el("activeSubjectLabel").textContent = currentQuiz.grade + " • " + currentQuiz.subject;
         clearAlert("quizAlert");
+        isSubmitting = false;
+        el("nextBtn").disabled = false;
+        el("prevBtn").disabled = false;
 
         renderQuestion();
         startTimer();
@@ -1065,6 +1205,7 @@
 
         el("prevBtn").disabled = currentIndex === 0;
         var nextBtn = el("nextBtn");
+        nextBtn.disabled = false;
         if (currentIndex === total - 1) {
           nextBtn.textContent = "تسليم الإجابات ✓";
         } else {
@@ -1162,6 +1303,8 @@
           .then(function (data) {
             isSubmitting = false;
             if (data && data.ok) {
+              nextBtn.disabled = false;
+              prevBtn.disabled = false;
               saveDone(currentQuiz.id, phone);
               showDoneView(name, currentQuiz.sheetLabel, answeredCount, currentQuiz.questions.length, data.timestamp || new Date().toLocaleTimeString("ar-YE"));
             } else if (data && data.code === "CLOSED") {
@@ -1231,6 +1374,7 @@
       });
 
       loadProfile();
+      startLaunchCountdown();
       checkContestStatus();
     })();
   </script>
